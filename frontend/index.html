@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📈 Robo-Advisory Investment Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@^2.0.0"></script>
+    <link rel="stylesheet" href="css/chatbot.css">
+
+
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold">📈 Robo-Advisory Investment Management System (Nifty-50)</h1>
+                <p class="text-blue-100 mt-2">AI-Powered Stock Analysis & Prediction Platform</p>
+            </div>
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle"
+                class="p-2 rounded-full bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-300">
+                <i id="themeIcon" class="fas fa-sun text-xl text-yellow-300"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white shadow-md p-6 space-y-6 flex-shrink-0 sidebar-gradient">
+            <div class="text-lg font-semibold text-gray-700">
+                <i class="fas fa-cogs mr-2 text-indigo-500"></i>
+                Analysis Settings
+            </div>
+
+            <!-- Stock Selector -->
+            <div>
+                <label for="stockSelector" class="block text-sm font-medium text-gray-700 mb-2">Select Stock:</label>
+                <select id="stockSelector"
+                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+                    <!-- Options populated by JavaScript -->
+                </select>
+            </div>
+
+            <!-- Risk Level Selector -->
+            <div>
+                <label for="riskLevel" class="block text-sm font-medium text-gray-700 mb-2">Your Risk Level:</label>
+                <select id="riskLevel"
+                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+                    <option value="Low">Low Risk</option>
+                    <option value="Medium" selected>Medium Risk</option>
+                    <option value="High">High Risk</option>
+                </select>
+            </div>
+
+            <!-- Investment Duration -->
+            <div>
+                <label for="duration" class="block text-sm font-medium text-gray-700 mb-2">Investment Horizon:</label>
+                <select id="duration"
+                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+                    <!-- Only these three options will be available -->
+                    <option value="short-term (1-3 years)">Short-term (1-3 years)</option>
+                    <option value="medium-term (3-5 years)">Medium-term (3-5 years)</option>
+                    <option value="long-term (5+ years)">Long-term (5+ years)</option>
+                </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col space-y-3">
+                <button id="analyzeBtn"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-chart-line mr-2"></i>Analyze Stock
+                </button>
+                <button id="refreshBtn"
+                    class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh Data
+                </button>
+                <!-- Removed: AI Insights Button
+                <button id="aiInsightsBtn" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-brain mr-2"></i>✨ Get AI Insights
+                </button>
+                -->
+                <!-- Removed: AI Strategy Button
+                <button id="aiStrategyBtn" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-lightbulb mr-2"></i>✨ Suggest Strategy
+                </button>
+                -->
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="hidden flex items-center justify-center mt-4">
+                <div class="loading-spinner mr-2"></div>
+                <span class="text-gray-600">Analyzing...</span>
+            </div>
+            <!-- Removed: AI Loading Indicator as buttons are removed -->
+            <!--
+            <div id="aiLoadingIndicator" class="hidden flex items-center justify-center mt-4">
+                <div class="loading-spinner mr-2"></div>
+                <span class="text-gray-600">Generating AI response...</span>
+            </div>
+            -->
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 bg-gray-50 overflow-auto">
+            <!-- Current Price Section -->
+            <section id="currentPriceSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6 metric-card">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-chart-area mr-2 text-green-600"></i>
+                        Current Market Data for <span id="currentStockName" class="ml-2 text-indigo-700"></span>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                        <div class="p-4 bg-blue-50 rounded-md">
+                            <p class="text-sm text-blue-700">Current Price</p>
+                            <p id="currentPrice" class="text-2xl font-bold text-blue-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-md">
+                            <p class="text-sm text-purple-700">Previous Close</p>
+                            <p id="previousClose" class="text-2xl font-bold text-purple-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-md">
+                            <p class="text-sm text-yellow-700">Price Change</p>
+                            <b><p id="priceChange" class="text-2xl font-bold text-yellow-900 mt-1">N/A</p></b>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-md">
+                            <p class="text-sm text-green-700">Last Updated</p>
+                            <p id="lastUpdated" class="text-lg font-bold text-green-900 mt-1">N/A</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Data Table Section -->
+            <section id="liveDataSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-table mr-2 text-blue-600"></i>
+                        Live Data for <span id="liveDataStockName" class="ml-2 text-indigo-700">N/A</span>
+                    </h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                                    <th class="py-3 px-6 text-left">Date</th>
+                                    <th class="py-3 px-6 text-left">Open</th>
+                                    <th class="py-3 px-6 text-left">High</th>
+                                    <th class="py-3 px-6 text-left">Low</th>
+                                    <th class="py-3 px-6 text-left">Close</th>
+                                    <th class="py-3 px-6 text-left">Volume</th>
+                                </tr>
+                            </thead>
+                            <tbody id="liveDataBody" class="text-gray-600 text-sm font-light">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bollinger Bands Chart Section -->
+            <section id="bollingerBandsChartSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-chart-area mr-2 text-orange-600"></i>
+                        Bollinger Bands for <span id="bbStockName" class="ml-2 text-indigo-700"></span>
+                    </h2>
+                    <div class="h-96">
+                        <canvas id="bollingerBandsChart"></canvas>
+                        <button id="resetBollingerZoom"
+                            class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition">
+                            Reset Zoom
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Price Prediction Chart Section -->
+            <section id="predictionChartSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-chart-line mr-2 text-purple-600"></i>
+                        Forecasted Prices
+                    </h2>
+                    <div class="h-96">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- New: Summary Table Below Bollinger Bands -->
+            <section id="bbSummaryTableSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fas fa-table mr-2 text-indigo-600"></i>
+                        Summary: Actual vs Predicted Price
+                    </h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                                    <th class="py-3 px-6 text-left">Date</th>
+                                    <th class="py-3 px-6 text-left">Stock Name</th>
+                                    <th class="py-3 px-6 text-left">Actual Price (₹)</th>
+                                    <th class="py-3 px-6 text-left">Predicted Price (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bbSummaryTableBody" class="text-gray-600 text-sm font-light">
+                                <!-- JS will fill -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actual vs Forecasted Prices Section -->
+            <section id="comparisonTableSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-table mr-2 text-blue-600"></i>
+                        Actual Prices vs Forecasted Prices
+                    </h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white" id="comparisonTable">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                                    <th class="py-3 px-6 text-left">Date</th>
+                                    <th class="py-3 px-6 text-left">Actual Price</th>
+                                    <th class="py-3 px-6 text-left">Forecasted Price</th>
+                                    <th class="py-3 px-6 text-left">Difference</th>
+                                    <th class="py-3 px-6 text-left">Difference (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody" class="text-gray-600 text-sm font-light">
+                                <!-- Rows will be inserted by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Performance Metrics Section -->
+            <section id="performanceSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-tachometer-alt mr-2 text-teal-600"></i>
+                        Model Performance Metrics
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-teal-50 rounded-md metric-card">
+                            <p class="text-sm text-teal-700">Mean Squared Error (MSE)</p>
+                            <p id="mseMetric" class="text-2xl font-bold text-teal-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-teal-50 rounded-md metric-card">
+                            <p class="text-sm text-teal-700">Mean Absolute Error (MAE)</p>
+                            <p id="maeMetric" class="text-2xl font-bold text-teal-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-teal-50 rounded-md metric-card">
+                            <p class="text-sm text-teal-700">R² Score</p>
+                            <p id="r2Metric" class="text-2xl font-bold text-teal-900 mt-1">N/A</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Importance Section -->
+            <section id="featureImportanceSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-search mr-2 text-indigo-600"></i>
+                        Feature Importance
+                    </h2>
+                    <div class="h-64">
+                        <canvas id="featureImportanceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alertsSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-bell mr-2 text-yellow-600"></i>
+                        Trading Alerts
+                    </h2>
+                    <div id="alertsContainer">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Indicators Section -->
+            <section id="technicalIndicatorsSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-calculator mr-2 text-blue-600"></i>
+                        Technical Indicators
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-blue-50 rounded-md metric-card">
+                            <p class="text-sm text-blue-700">Current Close</p>
+                            <p id="currentCloseMetric" class="text-2xl font-bold text-blue-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-md metric-card">
+                            <p class="text-sm text-green-700">52-Week High</p>
+                            <p id="fiftyTwoWeekHigh" class="text-2xl font-bold text-green-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-md metric-card">
+                            <p class="text-sm text-red-700">52-Week Low</p>
+                            <p id="fiftyTwoWeekLow" class="text-2xl font-bold text-red-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-md metric-card">
+                            <p class="text-sm text-purple-700">ATR (14)</p>
+                            <p id="atr14" class="text-2xl font-bold text-purple-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-indigo-50 rounded-md metric-card">
+                            <p class="text-sm text-indigo-700">True Range</p>
+                            <p id="trueRange" class="text-2xl font-bold text-indigo-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-md metric-card">
+                            <p class="text-sm text-yellow-700">Upper Bollinger Band</p>
+                            <p id="upperBB" class="text-2xl font-bold text-yellow-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-md metric-card">
+                            <p class="text-sm text-yellow-700">Lower Bollinger Band</p>
+                            <p id="lowerBB" class="text-2xl font-bold text-yellow-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-md metric-card">
+                            <p class="text-sm text-orange-700">Fib 61.8%</p>
+                            <p id="fib61_8" class="text-2xl font-bold text-orange-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-md metric-card">
+                            <p class="text-sm text-orange-700">Fib 50.0%</p>
+                            <p id="fib50_0" class="text-2xl font-bold text-orange-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-md metric-card">
+                            <p class="text-sm text-orange-700">Fib 38.2%</p>
+                            <p id="fib38_2" class="text-2xl font-bold text-orange-900 mt-1">N/A</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-md metric-card">
+                            <p class="text-sm text-orange-700">Fib 23.6%</p>
+                            <p id="fib23_6" class="text-2xl font-bold text-orange-900 mt-1">N/A</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="recommendationsSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-lightbulb mr-2 text-yellow-500"></i>
+                        Smart Recommendation
+                    </h2>
+                    <div id="recommendationContent">
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Removed: AI-Powered Insights Section
+            <section id="aiInsightsSection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-robot mr-2 text-purple-600"></i>
+                        AI-Powered Insights
+                    </h2>
+                    <div id="aiInsightsContent" class="text-gray-700 leading-relaxed">
+                        </div>
+                </div>
+            </section>
+            -->
+
+            <!-- Removed: AI-Powered Strategy Section
+            <section id="aiStrategySection" class="hidden mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-cogs mr-2 text-orange-600"></i>
+                        AI-Suggested Investment Strategy
+                    </h2>
+                    <div id="aiStrategyContent" class="text-gray-700 leading-relaxed">
+                        </div>
+                </div>
+            </section>
+            -->
+
+            <!-- Chatbot toggle button -->
+            <div id="chatbot-toggle">💬</div>
+
+            <!-- Hidden chat popup -->
+            <div id="chatbot-popup" class="d-flex">
+                <div id="chatbot-messages"></div>
+                <div id="chatbot-input-area">
+                    <input id="chatbot-input" placeholder="Ask me…" />
+                    <button id="chatbot-send">➤</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/chatbot.js"></script>
+
+</body>
+
+</html>

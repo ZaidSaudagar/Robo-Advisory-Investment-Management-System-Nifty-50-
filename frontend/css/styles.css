@@ -1,0 +1,280 @@
+/* Light Mode Defaults (already defined by Tailwind or current custom CSS) */
+.gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Header background */
+}
+
+.sidebar-gradient {
+    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); /* Sidebar background */
+}
+
+/* Dark Mode Overrides */
+/* The 'dark' class will be applied to the <html> tag by JavaScript */
+html.dark {
+    /* Main body background in dark mode - this is the absolute darkest layer */
+    background-color: #121212 !important; /* Even darker, near black, for the outermost background */
+    color: #e2e8f0; /* Tailwind gray-200 for general text */
+}
+
+html.dark .gradient-bg {
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%); /* Darker header gradient */
+    color: #e2e8f0; /* Light text in dark header */
+}
+
+html.dark .sidebar-gradient {
+    background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%); /* Darker sidebar gradient */
+    color: #e2e8f0; /* Light text in dark sidebar */
+}
+
+/* NEW: Explicitly set the background for the main content area */
+html.dark main {
+    background-color: #1a202c !important; /* Dark gray, slightly lighter than the body, but darker than feature boxes */
+    color: #e2e8f0 !important; /* Ensure text is light */
+}
+
+
+/* Override default Tailwind light mode backgrounds for dark mode for sections/cards */
+/* Applying !important to ensure these override Tailwind's default utility classes */
+html.dark .bg-white {
+    background-color: #2d3748 !important; /* Darker background for main content cards/sections (e.g., Prediction Chart, Live Data) */
+    color: #e2e8f0 !important; /* Light text for readability */
+}
+
+/* Specific metric card overrides for dark mode to ensure readability */
+.metric-card {
+    /* Existing light mode styles */
+    transition: all 0.3s ease;
+    background-color: #ffffff; /* Default white background for cards */
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #333; /* Default dark text */
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+html.dark .metric-card {
+    background-color: #4a5568 !important; /* Slightly lighter gray for smaller metric cards to differentiate */
+    color: #e2e8f0 !important; /* Force light text for readability in dark mode */
+}
+
+/* Ensure text within dark mode metric cards and other elements is visible by overriding specific Tailwind colors */
+/* Using !important to combat specificity issues */
+html.dark .text-blue-800,
+html.dark .text-purple-800,
+html.dark .text-yellow-800,
+html.dark .text-green-800,
+html.dark .text-indigo-800,
+html.dark .text-rose-800,
+html.dark .text-fuchsia-800,
+html.dark .text-lime-800,
+html.dark .text-sky-800,
+html.dark .text-teal-800,
+html.dark .text-cyan-800,
+html.dark .text-emerald-800,
+html.dark .text-amber-800,
+html.dark .text-red-800,
+/* Also target specific elements that might have hardcoded dark text */
+html.dark .text-gray-700,
+html.dark .text-gray-800,
+html.dark .text-gray-600 {
+    color: #e2e8f0 !important; /* Force light text color with !important if necessary */
+}
+
+/* Specific text colors that need to remain distinct (e.g., green/red for price change) */
+html.dark .text-green-600 {
+    color: #68d391 !important; /* Lighter green for dark mode */
+}
+
+html.dark .text-red-600 {
+    color: #fc8181 !important; /* Lighter red for dark mode */
+}
+
+/* Adjust table styling for dark mode */
+html.dark table {
+    background-color: #2d3748 !important; /* Darker table background */
+    color: #e2e8f0 !important; /* Light text */
+}
+
+html.dark table thead tr {
+    background-color: #1a202c !important; /* Darker header for table */
+    color: #cbd5e0 !important; /* Slightly lighter header text */
+}
+
+html.dark table tbody tr.hover\:bg-gray-50:hover { /* Specificity for hover */
+    background-color: #4a5568 !important; /* Darker hover background for table rows */
+}
+
+/* Alerts styling for dark mode */
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-info {
+    background-color: #cfe2f3;
+    color: #0c5460;
+}
+
+html.dark .alert-success {
+    background-color: #2f855a !important; /* Darker green for success */
+    color: #d4edda !important;
+}
+html.dark .alert-warning {
+    background-color: #c05621 !important; /* Darker orange for warning */
+    color: #fff3cd !important;
+}
+html.dark .alert-error {
+    background-color: #c53030 !important; /* Darker red for error */
+    color: #f8d7da !important;
+}
+html.dark .alert-info {
+    background-color: #2b6cb0 !important; /* Darker blue for info */
+    color: #cfe2f3 !important;
+}
+
+/* Loading spinner (adjust color if needed) */
+.loading-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+}
+
+/* Animation for loading spinner */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Ensure chart canvas takes available height */
+canvas {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* --- NEW / REFINED DARK MODE STYLING FOR SPECIFIC ELEMENTS --- */
+
+/* Specific styling for select elements (dropdowns) in dark mode */
+html.dark select {
+    background-color: #4a5568 !important; /* Darker background for select */
+    color: #e2e8f0 !important; /* Light text for select */
+    border-color: #636b77 !important; /* Darker border */
+}
+
+/* Styling for select focus states in dark mode */
+html.dark select:focus {
+    border-color: #63b3ed !important; /* A light blue for focus border */
+    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.5) !important; /* Blue shadow for focus */
+}
+
+/* Styling for option elements within select in dark mode */
+html.dark select option {
+    background-color: #2d3748 !important; /* Darker background for options */
+    color: #e2e8f0 !important; /* Light text for options */
+}
+
+/* Ensure all borders and outlines are themed in dark mode */
+html.dark .border-gray-300 {
+    border-color: #636b77 !important; /* Darker border for inputs/selects/etc. */
+}
+
+/* Adjust shadows for dark mode to be darker */
+html.dark .shadow-md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.24) !important; /* Darker shadow */
+}
+
+html.dark .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important; /* Darker shadow */
+}
+
+/* Targeted fix for the Recommendation content block */
+html.dark #recommendationContent > div {
+    background-color: #2d3748 !important; /* Darker background for the recommendation card */
+    color: #e2e8f0 !important; /* Light text for the recommendation card */
+}
+
+/* Ensure text within the recommendation card itself is light */
+html.dark #recommendationContent .font-semibold,
+html.dark #recommendationContent .text-sm,
+html.dark #recommendationContent .text-xs,
+html.dark #recommendationContent .text-indigo-600, /* Override specific text color */
+html.dark #recommendationContent .font-medium,
+html.dark #recommendationContent .text-indigo-700 {
+    color: #e2e8f0 !important;
+}
+/* Re-applying a specific color for the recommendation span if it still needs to stand out */
+html.dark #recommendationContent .text-indigo-600 {
+    color: #9f7aea !important; /* A slightly lighter indigo for better visibility */
+}
+
+/* Styles for buttons - both light and dark mode */
+button {
+    /* Default light mode styles for buttons */
+    background-color: #4a5568; /* Default background, will be overridden by specific buttons */
+    color: #ffffff; /* Default white text */
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+/* Light mode specific for the analyze button */
+.bg-indigo-600 {
+    background-color: #4f46e5; /* Tailwind indigo-600 */
+}
+.bg-indigo-600:hover {
+    background-color: #4338ca; /* Darker indigo on hover */
+}
+
+/* Light mode specific for the refresh button */
+#refreshBtn {
+    background-color: #10b981; /* Tailwind green-500, a clear green */
+    border: 1px solid #059669; /* Slightly darker green border */
+}
+
+#refreshBtn:hover {
+    background-color: #059669; /* Darker green on hover */
+}
+
+
+/* Dark mode specific button overrides */
+html.dark button {
+    color: #e2e8f0 !important; /* Ensure text is light in dark mode */
+}
+
+html.dark .bg-indigo-600 {
+    background-color: #4c51bf !important; /* Darker indigo for analyze button */
+}
+
+html.dark .bg-indigo-600:hover {
+    background-color: #5a60e0 !important; /* Slightly lighter indigo on hover */
+}
+
+html.dark #refreshBtn {
+    background-color: #2f855a !important; /* A darker, more visible green for dark mode */
+    border: 1px solid #38a169 !important; /* Slightly darker border for contrast */
+}
+
+html.dark #refreshBtn:hover {
+    background-color: #38a169 !important; /* Slightly lighter green on hover for feedback */
+}

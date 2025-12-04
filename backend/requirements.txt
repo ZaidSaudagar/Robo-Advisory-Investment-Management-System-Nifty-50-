@@ -1,0 +1,9 @@
+Flask
+flask-cors
+yfinance
+pandas
+numpy
+scikit-learn
+xgboost
+python-dotenv
+requests
