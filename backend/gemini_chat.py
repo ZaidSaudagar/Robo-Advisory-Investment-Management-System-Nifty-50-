@@ -4,7 +4,7 @@ from flask import Blueprint, request, jsonify
 
 chat_bp = Blueprint('chat_bp', __name__)
 
-GEMINI_API_KEY = "AIzaSyDwPFQZ7N7TyK01PIAo0OgTYnnR9ycmCBQ"
+GEMINI_API_KEY = "gemini_api_key"
 ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
 
 
