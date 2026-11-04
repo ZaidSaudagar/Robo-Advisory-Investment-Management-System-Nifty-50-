@@ -1,8 +1,8 @@
-# Robo Advisory Investment Management System (Nifty 50)
+# Nifty 50 Analysis and Predictive System
 
 @ZaidSaudagar
 
-**Robo Advisory Investment Management System for Nifty 50 stocks** is an AI-driven platform that provides personalized portfolio recommendations, real-time market analysis, risk assessment, and investment insights. It helps users make smarter, data-backed financial decisions efficiently.
+**Nifty 50 Stocks Analysis and Predictive Systems** is an AI-driven platform that provides personalized portfolio recommendations, real-time market analysis, risk assessment, and investment insights. It helps users make smarter, data-backed financial decisions efficiently.
 
 ---
 
